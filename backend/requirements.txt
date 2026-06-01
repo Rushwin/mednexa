@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+google-generativeai
+langchain
+langchain-google-genai
+chromadb
+python-multipart
+pydantic
+python-dotenv
+pillow
