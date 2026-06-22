@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Upload, ImageIcon, AlertCircle, Info, TrendingUp } from 'lucide-react';
 import { Navigation } from './Navigation';
 import type { View, UserRole } from '../App';
+import { API_BASE_URL } from '@/config';
 
 interface MedicalImageAnalysisProps {
   onViewChange: (view: View) => void;
@@ -51,7 +52,7 @@ export function MedicalImageAnalysis({ onViewChange, onBackToLanding, userRole }
       const formData = new FormData();
       formData.append('file', selectedImage);
 
-      const response = await fetch('http://localhost:8000/api/medical-image-analyzer', {
+      const response = await fetch(`${API_BASE_URL}/api/medical-image-analyzer`, {
         method: 'POST',
         body: formData,
       });

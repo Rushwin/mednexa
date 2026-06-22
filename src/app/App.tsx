@@ -8,9 +8,10 @@ import { DoctorPortal } from './components/DoctorPortal';
 import { PharmacistPortal } from './components/PharmacistPortal';
 import { MedicationTracker } from './components/MedicationTracker';
 import { AppointmentBooking } from './components/AppointmentBooking';
+import { Chatbot } from './components/Chatbot';
 
 export type UserRole = 'patient' | 'doctor' | 'pharmacist' | null;
-export type View = 'landing' | 'symptom-checker' | 'prescription-analysis' | 'medical-image' | 'health-dashboard' | 'doctor-portal' | 'pharmacist-portal' | 'medication-tracker' | 'appointment-booking';
+export type View = 'landing' | 'symptom-checker' | 'chat' | 'prescription-analysis' | 'medical-image' | 'health-dashboard' | 'doctor-portal' | 'pharmacist-portal' | 'medication-tracker' | 'appointment-booking';
 
 export default function App() {
   const [userRole, setUserRole] = useState<UserRole>(null);
@@ -45,6 +46,13 @@ export default function App() {
     <div className="min-h-screen bg-slate-50">
       {currentView === 'symptom-checker' && (
         <SymptomChecker 
+          onViewChange={handleViewChange} 
+          onBackToLanding={handleBackToLanding}
+          userRole={userRole}
+        />
+      )}
+      {currentView === 'chat' && (
+        <Chatbot 
           onViewChange={handleViewChange} 
           onBackToLanding={handleBackToLanding}
           userRole={userRole}

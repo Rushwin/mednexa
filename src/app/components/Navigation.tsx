@@ -1,4 +1,4 @@
-import { Activity, FileText, ImageIcon, Heart, Pill, Home, Menu, X, Calendar } from 'lucide-react';
+import { Activity, FileText, ImageIcon, Heart, Pill, Home, Menu, X, Calendar, MessageSquare } from 'lucide-react';
 import { useState } from 'react';
 import type { View, UserRole } from '../App';
 
@@ -18,6 +18,7 @@ export function Navigation({ currentView, onViewChange, onBackToLanding, userRol
 
   const navItems = [
     { view: 'symptom-checker' as View, icon: Activity, label: 'Symptom Checker', color: 'text-[#1E40AF]' },
+    { view: 'chat' as View, icon: MessageSquare, label: 'AI Chatbot', color: 'text-[#2563EB]' },
     { view: 'prescription-analysis' as View, icon: FileText, label: 'Prescription', color: 'text-[#0D9488]' },
     { view: 'medical-image' as View, icon: ImageIcon, label: 'Medical Images', color: 'text-[#10B981]' },
     { view: 'health-dashboard' as View, icon: Heart, label: 'Dashboard', color: 'text-[#F97316]' },

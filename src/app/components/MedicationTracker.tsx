@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Pill, Bell, Camera, Clock, CheckCircle, AlertCircle } from 'lucide-react';
 import { Navigation } from './Navigation';
 import type { View, UserRole } from '../App';
+import { API_BASE_URL } from '@/config';
 
 interface MedicationTrackerProps {
   onViewChange: (view: View) => void;
@@ -89,7 +90,7 @@ export function MedicationTracker({ onViewChange, onBackToLanding, userRole }: M
       const formData = new FormData();
       formData.append('file', selectedPillImage);
 
-      const response = await fetch('http://localhost:8000/api/pill-identifier', {
+      const response = await fetch(`${API_BASE_URL}/api/pill-identifier`, {
         method: 'POST',
         body: formData,
       });

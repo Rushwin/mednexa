@@ -3,6 +3,7 @@ import { Upload, FileText, AlertTriangle, CheckCircle, XCircle, Scan, Shield } f
 import { Navigation } from './Navigation';
 import { ConfidenceScore, SeverityBadge, SkeletonCard } from './UIComponents';
 import type { View, UserRole } from '../App';
+import { API_BASE_URL } from '@/config';
 
 interface PrescriptionAnalysisProps {
   onViewChange: (view: View) => void;
@@ -49,7 +50,7 @@ export function PrescriptionAnalysis({ onViewChange, onBackToLanding, userRole }
       const formData = new FormData();
       formData.append('file', selectedFile);
 
-      const response = await fetch('http://localhost:8000/api/prescription-analyzer', {
+      const response = await fetch(`${API_BASE_URL}/api/prescription-analyzer`, {
         method: 'POST',
         body: formData,
       });

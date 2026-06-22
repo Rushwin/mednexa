@@ -3,6 +3,7 @@ import { Send, Bot, User, AlertTriangle, Clock, CheckCircle, Sparkles } from 'lu
 import { Navigation } from './Navigation';
 import { ConfidenceScore, UrgencyRibbon, SeverityBadge } from './UIComponents';
 import type { View, UserRole } from '../App';
+import { API_BASE_URL } from '@/config';
 
 interface Message {
   id: string;
@@ -44,7 +45,7 @@ export function SymptomChecker({ onViewChange, onBackToLanding, userRole }: Symp
 
   const analyzeSymptoms = async (userInput: string): Promise<Message['diagnosis']> => {
     try {
-      const response = await fetch('http://localhost:8000/api/symptom-checker', {
+      const response = await fetch(`${API_BASE_URL}/api/symptom-checker`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ symptoms: userInput })

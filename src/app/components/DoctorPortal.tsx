@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Users, FileText, ClipboardList, Search, Clock, CheckCircle, AlertTriangle, Activity, User, ShieldAlert, Image as ImageIcon, Send, ArrowRight, Download, BrainCircuit, RefreshCw } from 'lucide-react';
 import type { View } from '../App';
+import { API_BASE_URL } from '@/config';
 
 interface DoctorPortalProps {
   onViewChange: (view: View) => void;
@@ -120,12 +121,12 @@ export function DoctorPortal({ onViewChange, onBackToLanding, selectedDoctorId, 
   const fetchAppointments = async () => {
     setIsLoadingAppointments(true);
     try {
-      const response = await fetch(`http://localhost:8000/api/doctor/appointments?doctor_id=${activeDoctor.id}`);
+      const response = await fetch(`${API_BASE_URL}/api/doctor/appointments?doctor_id=${activeDoctor.id}`);
       if (!response.ok) throw new Error('Failed to load appointments');
       const data = await response.json();
       setAppointments(data);
 
-      const docsRes = await fetch('http://localhost:8000/api/doctors');
+      const docsRes = await fetch(`${API_BASE_URL}/api/doctors`);
       if (docsRes.ok) {
         const doctorsList = await docsRes.json();
         const currentDoc = doctorsList.find((d: any) => d.id === activeDoctor.id);
@@ -142,7 +143,7 @@ export function DoctorPortal({ onViewChange, onBackToLanding, selectedDoctorId, 
 
   const handleMarkCompleted = async (timeSlot: string) => {
     try {
-      const response = await fetch('http://localhost:8000/api/doctor/appointments/complete', {
+      const response = await fetch(`${API_BASE_URL}/api/doctor/appointments/complete`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ doctor_id: activeDoctor.id, time_slot: timeSlot })
@@ -176,7 +177,7 @@ export function DoctorPortal({ onViewChange, onBackToLanding, selectedDoctorId, 
     setSummarizedResult(null);
 
     try {
-      const response = await fetch('http://localhost:8000/api/doctor/summarize-notes', {
+      const response = await fetch(`${API_BASE_URL}/api/doctor/summarize-notes`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ notes: rawNotes })
@@ -204,7 +205,7 @@ export function DoctorPortal({ onViewChange, onBackToLanding, selectedDoctorId, 
 
     try {
       const query = `Conditions: ${patient.conditions.join(', ')}. Active Medications: ${patient.medications.join(', ')}. Age: ${patient.age}, Gender: ${patient.gender}.`;
-      const response = await fetch('http://localhost:8000/api/doctor/differential', {
+      const response = await fetch(`${API_BASE_URL}/api/doctor/differential`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ conditions_and_symptoms: query })
@@ -227,7 +228,7 @@ export function DoctorPortal({ onViewChange, onBackToLanding, selectedDoctorId, 
     setPrescriptionSuccess(false);
 
     try {
-      const response = await fetch('http://localhost:8000/api/doctor/check-interactions', {
+      const response = await fetch(`${API_BASE_URL}/api/doctor/check-interactions`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -278,7 +279,7 @@ export function DoctorPortal({ onViewChange, onBackToLanding, selectedDoctorId, 
       const formData = new FormData();
       formData.append('file', selectedScan);
       
-      const response = await fetch('http://localhost:8000/api/medical-image-analyzer', {
+      const response = await fetch(`${API_BASE_URL}/api/medical-image-analyzer`, {
         method: 'POST',
         body: formData
       });

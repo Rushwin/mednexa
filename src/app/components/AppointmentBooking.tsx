@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Calendar, User, Mail, FileText, CheckCircle2, ChevronLeft, Building2, Stethoscope, AlertTriangle } from 'lucide-react';
 import { Navigation } from './Navigation';
 import type { View, UserRole } from '../App';
+import { API_BASE_URL } from '@/config';
 
 interface AppointmentBookingProps {
   onViewChange: (view: View) => void;
@@ -50,7 +51,7 @@ export function AppointmentBooking({ onViewChange, onBackToLanding, userRole, se
 
   const fetchDoctors = async () => {
     try {
-      const response = await fetch('http://localhost:8000/api/doctors');
+      const response = await fetch(`${API_BASE_URL}/api/doctors`);
       if (!response.ok) throw new Error('Failed to load doctors');
       const data = await response.json();
       setDoctors(data);
@@ -81,7 +82,7 @@ export function AppointmentBooking({ onViewChange, onBackToLanding, userRole, se
     setError(null);
 
     try {
-      const response = await fetch('http://localhost:8000/api/book-appointment', {
+      const response = await fetch(`${API_BASE_URL}/api/book-appointment`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
